@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { DataState } from "@/components/ui/data-state";
 import { controlBaseClass, FormField, primaryButtonClass } from "@/components/ui/form-field";
 import { Sheet } from "@/components/ui/sheet";
 import { hotelActions, useHotelStore } from "@/lib/hotel-store";
@@ -97,7 +98,7 @@ export function MenuBuilderSheet({
             </h3>
           </div>
           {menuItems.length === 0 ? (
-            <p className="text-[12.5px] text-[#6B6A65]">No menu items loaded yet.</p>
+            <DataState kind="empty" title="No menu items loaded yet." />
           ) : (
             <ul className="divide-y divide-[#E6E4DF] rounded-md border border-[#E6E4DF] bg-[#F8F7F4]">
               {menuItems.map((item) => (

@@ -126,64 +126,77 @@ export function GuestHomeView() {
     {
       href: "/guest/dining",
       label: copy.orderFood,
-      detail: "Breakfast, Nepali seasonal dishes, and evening drinks",
+      detail: "Meals and room service",
       Icon: UtensilsIcon,
     },
     {
       href: "/guest/facilities",
       label: "Tables, Spa & Gym",
-      detail: "Reserve courtyard dining tables, spa treatments, or gym slots",
+      detail: "Book dining, spa, or gym",
       Icon: CalendarIcon,
     },
     {
       href: "/guest/services",
       label: copy.housekeeping,
-      detail: "Extra pillows, towels, toiletries, or room refresh",
+      detail: "Request towels or room refresh",
       Icon: SparkleCleanIcon,
     },
     {
       href: "/guest/services?tab=issue",
       label: copy.reportIssue,
-      detail: "Log an AC, plumbing, Wi-Fi, or room fixture issue",
+      detail: "Report a room problem",
       Icon: WrenchIcon,
     },
     {
       href: "/guest/events",
       label: "Hotel Events",
-      detail: "Daily garden walks, craft workshops, and courtyard evenings",
+      detail: "See hotel activities",
       Icon: CalendarIcon,
     },
     {
       href: "/guest/rent",
       label: "Rent",
-      detail: "Rent a bike, car, scooter, or bicycle for your stay",
+      detail: "Rent a bike or car",
       Icon: KeyIcon,
     },
     {
       href: "/guest/ride-guide",
       label: "Book Ride / Guide",
-      detail: "Request a local guide for visits or a car, taxi, or e-rickshaw",
+      detail: "Arrange a ride or guide",
       Icon: MapPinIcon,
     },
     {
       href: "/guest/markets",
       label: "Rides / Online Markets",
-      detail: "Local city rides via HamiRider and goods from HamiChhau",
+      detail: "Local rides and deliveries",
       Icon: BikeRideIcon,
     },
     {
       href: "/guest/concierge",
       label: copy.chatDesk,
-      detail: "Direct message with reception for transfers or requests",
+      detail: "Message reception",
       Icon: MessageChatIcon,
     },
     {
       href: "/guest/billing",
       label: "My Bill & Check-Out",
-      detail: "See your stay charges, receipts, or request late check-out",
+      detail: "View charges or request late checkout",
       Icon: ReceiptIcon,
     },
   ];
+
+  const quickActionHrefs = new Set([
+    "/guest/dining",
+    "/guest/services",
+    "/guest/concierge",
+    "/guest/billing",
+  ]);
+  const quickActions = compendiumServices.filter((service) =>
+    quickActionHrefs.has(service.href),
+  );
+  const otherServices = compendiumServices.filter(
+    (service) => !quickActionHrefs.has(service.href),
+  );
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -221,6 +234,35 @@ export function GuestHomeView() {
           {isDnd ? copy.dndOn : copy.dndOff}
         </button>
       </div>
+
+      <section aria-label={copy.quickActions} className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-semibold text-[#18181B]">Quick actions</h2>
+            <p className="mt-0.5 text-sm text-[#6B6A65]">The things guests ask for most.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {quickActions.map(({ href, label, detail, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex min-h-28 items-center gap-3 rounded-xl border border-[#E6E4DF] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0F766E] hover:shadow-md"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F0FDFA] text-[#0F766E]">
+                <Icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-semibold text-[#18181B] group-hover:text-[#0F766E]">
+                  {label}
+                </span>
+                <span className="mt-1 block text-[13px] leading-5 text-[#6B6A65]">{detail}</span>
+              </span>
+              <span className="text-lg text-[#6B6A65] group-hover:text-[#0F766E]" aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* Unified Digital Compendium Stay Summary */}
       <section
@@ -437,11 +479,9 @@ export function GuestHomeView() {
 
       {/* Hotel Services (Separate Rounded Boxes) */}
       <section aria-label={copy.quickActions} className="space-y-3">
-        <h2 className="text-[16px] font-semibold text-[#18181B] sm:text-[17px]">
-          Hotel Services
-        </h2>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-          {compendiumServices.map(({ href, label, detail, Icon }) => (
+        <h2 className="text-lg font-semibold text-[#18181B]">Hotel Services</h2>
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {otherServices.map(({ href, label, detail, Icon }) => (
             <Link
               key={href}
               href={href}

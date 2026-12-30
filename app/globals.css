@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F8F7F4;
-  --bg-sidebar: #FFFFFF;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F4F3EF;
-  --border-hairline: #E6E4DF;
-  --border-control: #D5D2CA;
-  --ink-primary: #18181B;
-  --ink-secondary: #6B6A65;
-  --ink-muted: #6B6A65;
-  --accent: #0F766E;
-  --accent-hover: #0D645D;
-  --accent-tint: #F0FDFA;
-  --danger: #DC2626;
-  --radius-card: 6px;
-  --radius-control: 6px;
+  --bg-canvas: #f7f5f1;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f0eb;
+  --border-hairline: #e8e1d9;
+  --border-control: #d8cec4;
+  --ink-primary: #282b31;
+  --ink-secondary: #686b70;
+  --ink-muted: #777a7d;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-tint: #eaf2ff;
+  --danger: #dc2626;
+  --radius-card: 14px;
+  --radius-control: 10px;
 }
 
 @theme inline {
   --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-primary);
-  --font-sans: var(--font-sans), system-ui, sans-serif;
-  --font-display: var(--font-sans), system-ui, sans-serif;
-  --font-mono: var(--font-sans), system-ui, sans-serif;
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-ui), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html,
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.5;
   overflow-x: clip;
@@ -42,8 +42,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  font-family: var(--font-heading), var(--font-ui), system-ui, sans-serif;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
 }
 
 .font-mono,
@@ -51,9 +52,78 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Shared palette keeps the existing screens consistent without changing their behavior. */
+[class~="text-[#18181B]"] { color: #282b31; }
+[class~="text-[#6B6A65]"] { color: #686b70; }
+[class~="text-[#52525B]"] { color: #555a60; }
+[class~="text-[#0F766E]"] { color: #1d4ed8; }
+[class~="hover:text-[#0F766E]"]:hover { color: #1d4ed8; }
+.group:hover [class~="group-hover:text-[#0F766E]"] { color: #1d4ed8; }
+[class~="bg-[#F8F7F4]"] { background-color: #f7f5f1; }
+[class~="bg-[#F4F3EF]"] { background-color: #f3f0eb; }
+[class~="bg-[#F0FDFA]"] { background-color: #eaf2ff; }
+[class*="bg-[#F0FDFA]/"] { background-color: rgb(234 242 255 / 0.4); }
+[class~="bg-[#0F766E]"] { background-color: #2563eb; }
+[class~="border-[#E6E4DF]"] { border-color: #e8e1d9; }
+[class~="border-[#D5D2CA]"] { border-color: #d8cec4; }
+[class~="border-[#0F766E]"] { border-color: #2563eb; }
+[class*="border-[#0F766E]/"] { border-color: rgb(37 99 235 / 0.25); }
+[class~="border-l-[#0F766E]"] { border-left-color: #2563eb; }
+[class~="border-b-[#0F766E]"] { border-bottom-color: #2563eb; }
+[class~="accent-[#0F766E]"] { accent-color: #2563eb; }
+[class~="hover:bg-[#0D645D]"]:hover { background-color: #1d4ed8; }
+[class~="hover:border-[#0D645D]"]:hover { border-color: #1d4ed8; }
+[class~="focus:border-[#0F766E]"]:focus { border-color: #2563eb; }
+[class~="focus:ring-[#0F766E]"]:focus { --tw-ring-color: #2563eb; }
+
+[class~="rounded-md"] {
+  border-radius: var(--radius-control);
+}
+
+[class~="rounded-md"][class~="bg-white"][class~="border"] {
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.035), 0 4px 14px rgb(15 23 42 / 0.035);
+}
+
+[class~="rounded-lg"][class~="bg-white"][class~="border"] {
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.035), 0 4px 14px rgb(15 23 42 / 0.035);
+}
+
+[class~="text-[11px]"] { font-size: 0.75rem; }
+[class~="text-[11.5px]"] { font-size: 0.75rem; }
+[class~="text-[12px]"] { font-size: 0.8125rem; }
+[class~="text-[12.5px]"] { font-size: 0.8125rem; }
+[class~="text-[13px]"] { font-size: 0.8125rem; }
+[class~="text-[13.5px]"] { font-size: 0.84375rem; }
+[class~="text-[14px]"] { font-size: 0.875rem; }
+[class~="text-[14.5px]"] { font-size: 0.90625rem; }
+[class~="text-[15px]"] { font-size: 0.9375rem; }
+[class~="text-[15.5px]"] { font-size: 0.9375rem; }
+[class~="text-[16.5px]"] { font-size: 1rem; }
+
+input,
+select,
+textarea {
+  border-radius: var(--radius-control);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
 .select-chevron {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6A65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   background-size: 14px 14px;
@@ -63,7 +133,7 @@ h4 {
 
 .select-chevron-light {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6A65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   background-size: 13px 13px;

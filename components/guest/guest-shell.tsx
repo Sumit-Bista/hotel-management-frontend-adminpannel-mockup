@@ -257,8 +257,10 @@ export function GuestShell({ children }: { children: ReactNode }) {
                   <Link
                     key={href}
                     href={href}
-                    className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] sm:text-[12px] ${
-                      active ? "font-semibold text-[#0F766E]" : "font-medium text-[#6B6A65]"
+                    className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] sm:text-[12px] ${
+                      active
+                        ? "font-semibold text-[#0F766E] before:absolute before:inset-x-4 before:top-0 before:h-0.5 before:rounded-full before:bg-[#0F766E]"
+                        : "font-medium text-[#6B6A65]"
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -312,10 +314,10 @@ export function GuestShell({ children }: { children: ReactNode }) {
                         key={href}
                         href={href}
                         onClick={() => setDrawerOpen(false)}
-                        className={`flex items-center gap-2.5 rounded-md px-3 py-2.5 text-[13.5px] ${
+                        className={`flex items-center gap-2.5 rounded-xl border-l-2 px-3 py-2.5 text-[13.5px] ${
                           active
-                            ? "bg-[#F0FDFA] font-semibold text-[#0F766E]"
-                            : "font-medium text-[#6B6A65] hover:bg-[#F8F7F4] hover:text-[#18181B]"
+                            ? "border-[#0F766E] bg-[#F0FDFA] font-semibold text-[#0F766E]"
+                            : "border-transparent font-medium text-[#6B6A65] hover:bg-[#F8F7F4] hover:text-[#18181B]"
                         }`}
                       >
                         <Icon className={`h-4 w-4 ${active ? "text-[#0F766E]" : "text-[#6B6A65]"}`} />

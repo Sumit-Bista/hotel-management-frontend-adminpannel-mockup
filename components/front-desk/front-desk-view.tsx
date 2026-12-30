@@ -485,28 +485,31 @@ export function FrontDeskView() {
         className="grid grid-cols-1 overflow-hidden rounded-md border border-[#E6E4DF] bg-white sm:grid-cols-2 xl:grid-cols-4"
       >
         {[
-          { label: "Pending Requests", value: String(totalReviewQueueCount), detail: "Awaiting staff review" },
-          { label: "Rooms Ready", value: `${metrics.walkInReady} / ${metrics.totalRooms}`, detail: "Clean and available now" },
-          { label: "Occupied Rooms", value: String(metrics.occupiedRooms), detail: `${metrics.occupancyRate}% hotel occupancy` },
-          { label: "Payments Received", value: formatMoneyFromNpr(invoices.reduce((total, invoice) => total + invoice.paidAmountNpr, 0), settings.currency, settings.nrbRates), detail: `${metrics.arrivalsCount} arrivals · ${metrics.departuresCount} departures today` },
+          { label: "Pending Requests", value: String(totalReviewQueueCount), detail: "Need review", href: "/admin/bookings" },
+          { label: "Rooms Ready", value: `${metrics.walkInReady} / ${metrics.totalRooms}`, detail: "Ready for guests", href: "/admin/rooms" },
+          { label: "Occupied Rooms", value: String(metrics.occupiedRooms), detail: `${metrics.occupancyRate}% of rooms filled`, href: "/admin/rooms" },
+          { label: "Payments Received", value: formatMoneyFromNpr(invoices.reduce((total, invoice) => total + invoice.paidAmountNpr, 0), settings.currency, settings.nrbRates), detail: "Total payments recorded", href: "/admin/billing" },
         ].map((item) => (
-          <article
+          <Link
             key={item.label}
-            className="min-w-0 border-b border-[#E6E4DF] px-5 py-4 last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 xl:border-b-0 xl:border-r xl:last:border-r-0"
+            href={item.href}
+            className="group block min-w-0 border-b border-[#E6E4DF] transition-colors hover:bg-[#F8F7F4] focus-visible:outline-offset-[-3px] last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 xl:border-b-0 xl:border-r xl:last:border-r-0"
           >
-            <p className="text-[13.5px] font-medium text-[#6B6A65]">{item.label}</p>
-            <p className="mt-1.5 truncate font-mono text-[24px] font-semibold leading-tight tabular-nums text-[#18181B]">
-              {item.value}
-            </p>
-            <p className="mt-1 truncate text-[13px] text-[#6B6A65]">{item.detail}</p>
-          </article>
+            <article className="h-full min-w-0 px-5 py-4">
+              <p className="text-[13.5px] font-medium text-[#6B6A65]">{item.label}</p>
+              <p className="mt-1.5 truncate font-mono text-[24px] font-semibold leading-tight tabular-nums text-[#18181B]">
+                {item.value}
+              </p>
+              <p className="mt-1 truncate text-[13px] text-[#6B6A65]">{item.detail}</p>
+            </article>
+          </Link>
         ))}
       </section>
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <article className="min-w-0 rounded-md border border-[#E6E4DF] bg-white p-5 xl:col-span-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-[16.5px] font-semibold text-[#18181B]">Expected Arrivals</h2>
+            <h2 className="text-[16.5px] font-semibold text-[#18181B]">Upcoming arrivals</h2>
             <span className="font-mono text-[13px] text-[#6B6A65]">Next 7 days</span>
           </div>
           <div className="mt-5 flex h-36 items-end justify-between gap-1.5 border-b border-[#E6E4DF] px-0.5 sm:gap-3 sm:px-1">
@@ -528,9 +531,9 @@ export function FrontDeskView() {
 
         <article className="min-w-0 rounded-md border border-[#E6E4DF] bg-white p-5 xl:col-span-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-[16.5px] font-semibold text-[#18181B]">Recent Bookings</h2>
+            <h2 className="text-[16.5px] font-semibold text-[#18181B]">Recent reservations</h2>
             <Link href="/admin/bookings" className="text-[14px] font-medium text-[#0F766E] hover:underline">
-              All bookings →
+              View all →
             </Link>
           </div>
           <div className="mt-3 divide-y divide-[#E6E4DF]">
@@ -556,16 +559,16 @@ export function FrontDeskView() {
             <section className="rounded-md border border-[#E6E4DF] bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E4DF] pb-3">
                 <div>
-                  <h2 className="text-[16.5px] font-semibold text-[#18181B]">Requests to Review</h2>
+                  <h2 className="text-[16.5px] font-semibold text-[#18181B]">Guest requests</h2>
                   <p className="mt-0.5 text-[13.5px] text-[#6B6A65]">
-                    Click any request row to inspect full guest details, ID documents, and notes.
+                    Open a request to review the details.
                   </p>
                 </div>
                 <Link
                   href="/admin/bookings"
                   className="text-[14px] font-medium text-[#0F766E] hover:underline"
                 >
-                  Open Bookings Queue →
+                  View bookings →
                 </Link>
               </div>
 

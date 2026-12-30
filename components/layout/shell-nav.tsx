@@ -91,12 +91,12 @@ function NavList({
   const sections = Array.from(new Set(NAV_ITEMS.map((i) => i.section)));
 
   return (
-    <nav aria-label="Main navigation" className="flex flex-col gap-4 px-3 py-3.5">
+    <nav aria-label="Main navigation" className="flex flex-col gap-3 px-3 py-4">
       {sections.map((section) => {
         const items = NAV_ITEMS.filter((i) => i.section === section);
         return (
           <div key={section}>
-            <p className="px-2.5 pb-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#6B6A65]">
+            <p className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B6A65]">
               {section}
             </p>
             <div className="flex flex-col gap-0.5">
@@ -109,10 +109,10 @@ function NavList({
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between gap-2 rounded-md px-3 py-2.5 text-[14.5px] transition-colors ${
+                    className={`flex items-center justify-between gap-2 rounded-r-lg border-l-2 px-3 py-2.5 text-[14px] transition-colors ${
                       active
-                        ? "bg-[#F0FDFA] font-semibold text-[#0F766E]"
-                        : "font-medium text-[#18181B]/80 hover:bg-[#F8F7F4] hover:text-[#18181B]"
+                        ? "border-[#0F766E] bg-[#F0FDFA] font-semibold text-[#0F766E]"
+                        : "border-transparent font-medium text-[#18181B]/80 hover:bg-[#F8F7F4] hover:text-[#18181B]"
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
